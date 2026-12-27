@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom component classes registered INSIDE Tailwind's components layer
+   so utility classes can still override them (house style for MyStore). */
+@layer components {
+  .btn {
+    @apply bg-blue-500 text-white py-2 px-4 rounded-md;
+  }
+
+  /* Sidebar container: full-height column with shadow and rounded corners */
+  .sidebar-main {
+    @apply top-0 left-0 h-screen w-64 flex flex-col shadow-xl rounded-lg text-gray-800 bg-white;
+  }
+
+  /* Each navigation item: padding, rounding and hover highlight */
+  .sidebar-list-item {
+    @apply px-5 py-3 my-2 mx-auto w-full rounded-md hover:bg-blue-100;
+  }
+
+  /* Logged-in user card pinned to the BOTTOM of the sidebar (mt-auto) */
+  .sidebar-user-card {
+    @apply mt-auto mx-4 mb-6 border border-gray-300 rounded-lg hover:bg-blue-100 hover:border-blue-200 cursor-pointer;
+  }
+}
