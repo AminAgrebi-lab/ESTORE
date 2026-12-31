@@ -9,18 +9,51 @@
     @apply bg-blue-500 text-white py-2 px-4 rounded-md;
   }
 
-  /* Sidebar container: full-height column with shadow and rounded corners */
+  /* Sidebar container: full-height flex column (REQUIRED for mt-auto pinning) */
   .sidebar-main {
     @apply top-0 left-0 h-screen w-64 flex flex-col shadow-xl rounded-lg text-gray-800 bg-white;
   }
 
-  /* Each navigation item: padding, rounding and hover highlight */
+  /* Each navigation item: flex row so icon + text align on one line */
   .sidebar-list-item {
-    @apply px-5 py-3 my-2 mx-auto w-full rounded-md hover:bg-blue-100;
+    @apply px-5 py-3 my-2 mx-auto w-full rounded-md hover:bg-blue-100 flex items-center;
   }
 
   /* Logged-in user card pinned to the BOTTOM of the sidebar (mt-auto) */
   .sidebar-user-card {
     @apply mt-auto mx-4 mb-6 border border-gray-300 rounded-lg hover:bg-blue-100 hover:border-blue-200 cursor-pointer;
   }
+
+  /* Primary action button: used for links styled as buttons (Add Users, etc.) */
+  .custom-primary-btn {
+    @apply p-3 m-1 rounded-md bg-blue-500 text-gray-50 hover:bg-blue-200 hover:text-blue-900 hover:shadow-md;
+  }
+
+  /* Records table: vertically scrollable, 10/12 fractional width (83.3%), centered */
+  .custom-table {
+    @apply overflow-y-auto w-10/12 mx-auto;
+  }
+
+  /* Uniform padding for every table header cell */
+  .custom-table th {
+    @apply p-3;
+  }
 }
+
+  /* Reusable form input: base look + placeholder, focus ring,
+     disabled and hover states (used by every input & select in MyStore) */
+  .custom-input {
+    @apply h-12 w-full border border-gray-300 text-black rounded-md p-3 text-base
+      placeholder:text-gray-400
+      focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-blue-400
+      disabled:cursor-not-allowed disabled:opacity-50
+      hover:shadow-none;
+  }
+
+  /* Reusable submit button: responsive text, hover shadow and disabled states */
+  .custom-submit-btn {
+    @apply rounded font-medium text-white text-base lg:text-lg leading-5 lg:leading-6
+      bg-blue-700 hover:shadow-xl
+      disabled:pointer-events-none disabled:bg-gray-50 disabled:text-black/50
+      px-5 py-3;
+  }

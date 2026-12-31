@@ -1,19 +1,19 @@
 import Link from 'next/link';   // Single-page routing between admin sections
 import Image from 'next/image'; // Optimized image component
+import { HomeIcon, UsersIcon, SwatchIcon, ShoppingBagIcon } from '../icons'; // Heroicons library
 
-// Menu items array: adding a section later = one array entry (DRY)
+// Menu items array with icons: adding a section later = one array entry (DRY).
+// The icon property STORES A COMPONENT REFERENCE (rendered below as <menuItem.icon />).
 const menuItems = [
-  { text: 'Dashboard', url: '/' },
-  { text: 'Users', url: '/users' },
-  { text: 'Product Type', url: '/product-type' },
-  { text: 'Products', url: '/products' },
+  { text: 'Dashboard', url: '/', icon: HomeIcon },
+  { text: 'Users', url: '/users', icon: UsersIcon },
+  { text: 'Product Type', url: '/product-type', icon: SwatchIcon },
+  { text: 'Products', url: '/products', icon: ShoppingBagIcon },
 ];
 
-// Sidebar component: styled with the custom @layer classes from globals.css
-// (sidebar-main / sidebar-list-item / sidebar-user-card).
+// Sidebar component: brand title + icon navigation menu + logged-in user card
 export default function Sidebar() {
   return (
-    // Container: full-height white column with shadow and rounded corners
     <div className="sidebar-main">
       {/* Brand title of the platform */}
       <div className="p-4 m-4">
@@ -24,15 +24,19 @@ export default function Sidebar() {
       <ul className="mx-auto text-lg flex flex-col">
         {menuItems.map((menuItem, key) => (
           <li key={key} className="w-full">
-            {/* Custom class: padding, rounding and hover highlight */}
+            {/* flex (from globals.css) keeps icon + text on ONE line */}
             <div className="sidebar-list-item">
+              {/* Render the icon component stored in the array entry */}
+              <span className="mx-2">
+                <menuItem.icon />
+              </span>
               <Link href={menuItem.url}>{menuItem.text}</Link>
             </div>
           </li>
         ))}
       </ul>
 
-      {/* Logged-in user card pinned to the bottom (mt-auto inside the class) */}
+      {/* Logged-in user card pinned to the bottom (dynamic once auth lands in module 5) */}
       <div className="sidebar-user-card">
         <div className="flex flex-row m-5 mb-8">
           <Image
@@ -42,7 +46,6 @@ export default function Sidebar() {
             height={50}
             className="border-gray-600 rounded-full border-2"
           />
-          {/* Dummy name until authentication makes it dynamic (module 5) */}
           <div className="m-auto text-lg">John Doe</div>
         </div>
       </div>
