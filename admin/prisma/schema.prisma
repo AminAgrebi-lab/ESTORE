@@ -1,0 +1,19 @@
+// Prisma schema for the MyStore admin database (SQLite provider).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // Loaded from .env — never hardcoded
+}
+
+// Admin users table: credentials and role for the admin panel.
+// (Will power the Add Users form and the module 5 login.)
+model AdminUser {
+  id       Int    @id @default(autoincrement()) // Auto-incrementing primary key
+  userType String // super admin / admin / manager (from the form dropdown)
+  userName String @unique // Usernames must be unique across the platform
+  password String // Stored hashed once the auth videos arrive
+}
