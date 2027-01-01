@@ -46,3 +46,10 @@ export const createUser = async (formData) => {
   revalidatePath('/users', 'page');
   redirect('/users');
 };
+
+// Server action: fetches every admin user record for the users table.
+// Called DIRECTLY from the async server component (no HTTP round-trip).
+export const getUsers = async () => {
+  const users = await db.adminUser.findMany();
+  return users;
+};

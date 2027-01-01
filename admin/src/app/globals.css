@@ -29,16 +29,21 @@
     @apply p-3 m-1 rounded-md bg-blue-500 text-gray-50 hover:bg-blue-200 hover:text-blue-900 hover:shadow-md;
   }
 
-  /* Records table: vertically scrollable, 10/12 fractional width (83.3%), centered */
+  /* Records table: vertically scrollable, 10/12 fractional width, centered */
   .custom-table {
     @apply overflow-y-auto w-10/12 mx-auto;
   }
 
-  /* Uniform padding for every table header cell */
-  .custom-table th {
-    @apply p-3;
+  /* Uniform padding + start-aligned text for header AND body cells */
+  .custom-table th,
+  .custom-table td {
+    @apply px-6 py-3 text-start;
   }
-}
+
+  /* Row separator lines for readable records */
+  .custom-table tbody tr {
+    @apply border-b border-gray-300;
+  }
 
   /* Reusable form input: base look + placeholder, focus ring,
      disabled and hover states (used by every input & select in MyStore) */
@@ -51,9 +56,11 @@
   }
 
   /* Reusable submit button: responsive text, hover shadow and disabled states */
+  /* Reusable submit button: responsive text, hover shadow and disabled states */
   .custom-submit-btn {
     @apply rounded font-medium text-white text-base lg:text-lg leading-5 lg:leading-6
       bg-blue-700 hover:shadow-xl
       disabled:pointer-events-none disabled:bg-gray-50 disabled:text-black/50
       px-5 py-3;
   }
+}
