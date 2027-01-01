@@ -1,16 +1,14 @@
-'use server'; // ✅ MUST be the very first line of the file —
-              // the lecture's mysterious error came from a typo in this directive!
+'use server'; // ✅ MUST remain the very first line
 
-import { revalidatePath } from 'next/cache';    // Server cache invalidation
-import { redirect } from 'next/navigation';      // Server-side navigation
-import { db } from '../lib/db';                  // Shared Prisma client instance
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import bcrypt from 'bcrypt';
+import { db } from '../lib/db';
 
-// Server action: inserts a new admin user into the AdminUser table.
-// Wired to the Add User form via the form's `action` attribute.
+// Server action: inserts a new admin user with a HASHED password,
+// AFTER validating that the username is not already taken.
 export const createUser = async (formData) => {
-  // Gather the form values into a plain object FIRST —
-  // when validations arrive later, managing an object is far easier
-  // than reading formData directly everywhere (lecture's own reasoning).
+  // Gather form values into an object first (validations-friendly structure)
   const data = {
     username: formData.get('username'),
     userType: formData.get('userType'),
@@ -18,17 +16,33 @@ export const createUser = async (formData) => {
     confirmPassword: formData.get('confirmPassword'),
   };
 
-  // Insert the record into the AdminUser table via Prisma
+  // ✅ VALIDATION 1 — duplicate username check BEFORE any database write.
+  // findUnique searches by the @unique schema field (userName);
+  // it returns null when no such user exists.
+  const existingUser = await db.adminUser.findUnique({
+    where: { userName: data.username },
+  });
+
+  // If the user already exists: EXIT the action early (early return) and
+  // send the error message back to the form via search params in the URL.
+  if (existingUser) {
+    return redirect('/users/add?errorMessage=username already exists');
+  }
+
+  // Hashing pipeline (from the previous lecture): salt → hash → store hash only
+  const salt = bcrypt.genSaltSync(5);
+  const hashedPassword = await bcrypt.hash(data.password, salt);
+
+  // Insert the new admin user record
   await db.adminUser.create({
     data: {
       userName: data.username,
       userType: data.userType,
-      password: data.password, // ⚠️ PLAIN TEXT for now — hashing arrives next lecture!
+      password: hashedPassword,
     },
   });
 
-  // Refresh the users list cache, then navigate back to /users
-  // (Post/Redirect/Get pattern: prevents double submissions on refresh)
+  // Refresh the users list cache, then navigate back (Post/Redirect/Get)
   revalidatePath('/users', 'page');
   redirect('/users');
 };

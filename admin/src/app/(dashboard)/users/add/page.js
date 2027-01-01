@@ -1,9 +1,10 @@
-import AddUser from '../../../../screens/users/add'; // FOUR levels up: add → users → (dashboard) → app → src
+import AddUser from '../../../../screens/users/add'; // index.jsx resolves automatically
 
-// Thin route file: renders the Add User screen only.
-const AddUserPage = () => (
+// Thin route file: Next.js app router pages receive the `searchParams` prop
+// automatically — we forward it to the screen so validation errors can render.
+const AddUserPage = ({ searchParams }) => (
   <>
-    <AddUser />
+    <AddUser searchParams={searchParams} />
   </>
 );
 
